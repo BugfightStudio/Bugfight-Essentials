@@ -107,7 +107,7 @@ namespace Bugfight.Attributes
             switch (sourcePropertyValue.propertyType)
             {                
                 case SerializedPropertyType.Boolean:
-                    return sourcePropertyValue.boolValue;                
+                    return sourcePropertyValue.boolValue == attr.showIfTrue;
                 case SerializedPropertyType.Enum:
                     return sourcePropertyValue.enumValueIndex == attr.enumIndex;
                 default:
