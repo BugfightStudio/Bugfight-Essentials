@@ -10,7 +10,7 @@ namespace Bugfight.Editor
 {
     internal class SceneLoaderWindow : EditorWindow
     {
-        [MenuItem("Tools/SH/Scene Loader")]
+        [MenuItem("Window/Bugfight/Scene Loader")]
         public static void ShowWindow()
         {
             GetWindow<SceneLoaderWindow>("Scene Loader");

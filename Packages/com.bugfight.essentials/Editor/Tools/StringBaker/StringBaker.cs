@@ -41,7 +41,7 @@ namespace Bugfight.Utils
         const string TAG_TEMPLATE = "public static readonly string {VARIABLENAME} = \"{NAME}\";";
         const string SCENE_TEMPLATE = "public static readonly string {VARIABLENAME} = \"{NAME}\";";
 
-        [MenuItem("Tools/SH/Bake Strings")]
+        [MenuItem("Window/Bugfight/Bake Strings")]
         static void BakeStrings()
         {
             string defaultPath = Path.Combine(ROOT_FOLDER, $"{SCRIPT_NAME}.cs").Replace("\\", "/");

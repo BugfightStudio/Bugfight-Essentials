@@ -27,10 +27,10 @@ namespace Bugfight.Systems.ScriptableHarmony.Internal.Editor
         GenerateCustomTypeGUI _generateTypeGUI;
         SHLoggerSettingsGUI _loggerSettingsGUI;
 
-        [MenuItem("Tools/SH/Open Wizard")]
+        [MenuItem("Window/Bugfight/Scriptable Variables Wizard")]
         static void Open()
         {
-            ScriptableHarmonyWizard window = GetWindow<ScriptableHarmonyWizard>("ScriptableHarmony Editor");
+            ScriptableHarmonyWizard window = GetWindow<ScriptableHarmonyWizard>("Scriptable Variables Wizard");
             instance = window;
 
             window._currentTab = EditorPrefs.HasKey(PREFS_LAST_TAB) ? (Tab)EditorPrefs.GetInt(PREFS_LAST_TAB) : default;
@@ -39,7 +39,7 @@ namespace Bugfight.Systems.ScriptableHarmony.Internal.Editor
 
         public static void Open(Tab tab)
         {
-            ScriptableHarmonyWizard window = GetWindow<ScriptableHarmonyWizard>("ScriptableHarmony Editor");
+            ScriptableHarmonyWizard window = GetWindow<ScriptableHarmonyWizard>("Scriptable Variables Wizard");
             
             instance = window;
 
