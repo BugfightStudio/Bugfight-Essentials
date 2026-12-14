@@ -76,6 +76,28 @@ namespace Bugfight.Tests.CommandConsole
         }
 
         [Test]
+        public void CompletionRanksPrefixMatchesBeforeSubstringMatches()
+        {
+            presenter.SetInput("0.__regression-optional");
+            presenter.SetInput("__REGRESSION-OPT");
+
+            Assert.That(model.AutocompleteOptions.Select(key => key.name),
+                Is.EqualTo(new[] { "__regression-optional", "0.__regression-optional" }));
+            Assert.That(model.SelectedAutocompleteIndex, Is.Zero);
+
+            presenter.CycleAutocompleteSelection(1);
+            Assert.That(presenter.FillAutoCompletedText(), Is.True);
+            Assert.That(presenter.InputText, Is.EqualTo("0.__regression-optional"));
+
+            presenter.SetInput("regression-optional");
+            Assert.That(presenter.BuildAutocompleteOptionsString(), Does.Contain("0.__regression-optional"));
+
+            presenter.SetInput("__regression-optional 3");
+            Assert.That(model.AutocompleteOptions.Select(key => key.name),
+                Is.EqualTo(new[] { "__regression-optional" }));
+        }
+
+        [Test]
         public void CompletionWrapsAndPreservesTheSelectedOverloadWhileTypingArguments()
         {
             presenter.SetInput("__regression-overload");
@@ -318,6 +340,7 @@ namespace Bugfight.Tests.CommandConsole
         [ConsoleCommand("__regression-overload", "Regression")] static int Overload(int value) => value;
         [ConsoleCommand("__regression-overload", "Regression")] static float Overload(float value) => value;
         [ConsoleCommand("__regression-optional", "Regression")] static int Optional(int value = 7) => value;
+        [ConsoleCommand("0.__regression-optional", "Regression")] static int QualifiedOptional() => 7;
         [ConsoleCommand("__regression-null", "Regression")] static string Null(string value = null) => value ?? "null default";
         [ConsoleCommand("__regression-vector", "Regression")] static string Vector(Vector3Int value) => value.ToString();
         [ConsoleCommand("__regression-vector2", "Regression")] static Vector2 Vector2Value(Vector2 value) => value;

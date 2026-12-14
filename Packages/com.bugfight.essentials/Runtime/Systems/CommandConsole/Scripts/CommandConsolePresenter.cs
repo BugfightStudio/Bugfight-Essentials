@@ -174,23 +174,28 @@ namespace Bugfight.Systems.CommandConsole
             InputText = text ?? string.Empty;
             CommandKey previousSelection = model.SelectedCommand;
             ResetAutocompleteSelection();
-            foreach (CommandKey key in model.RegisteredCommands.Keys)
+
+            string[] parts = InputText.Split(new[] { ' ' }, 2);
+            string commandName = parts[0];
+            const StringComparison comparison = StringComparison.OrdinalIgnoreCase;
+            if (parts.Length == 1)
             {
-                if (DoesCommandMatchInput(key, InputText)) model.AutocompleteOptions.Add(key);
+                model.AutocompleteOptions.AddRange(model.RegisteredCommands.Keys
+                    .Where(key => key.name.IndexOf(commandName, comparison) >= 0)
+                    .OrderByDescending(key => key.name.StartsWith(commandName, comparison)));
+            }
+            else
+            {
+                model.AutocompleteOptions.AddRange(model.RegisteredCommands.Keys
+                    .Where(key => string.Equals(key.name, commandName, comparison)));
             }
 
             if (model.AutocompleteOptions.Count == 0) return;
             int previousIndex = model.AutocompleteOptions.FindIndex(key => key.Equals(previousSelection));
-            SelectAutocompleteOption(previousIndex >= 0 ? previousIndex : 0);
-        }
-
-        static bool DoesCommandMatchInput(CommandKey key, string input)
-        {
-            if (input.Length == 0) return true;
-            string[] parts = input.Split(new[] { ' ' }, 2);
-            if (parts[0].Length == 0) return false;
-            return key.name.StartsWith(parts[0], StringComparison.OrdinalIgnoreCase)
-                   && (parts.Length == 1 || string.Equals(key.name, parts[0], StringComparison.OrdinalIgnoreCase));
+            bool keepSelection = previousIndex >= 0 &&
+                (previousSelection.name.StartsWith(commandName, comparison) ||
+                 !model.AutocompleteOptions[0].name.StartsWith(commandName, comparison));
+            SelectAutocompleteOption(keepSelection ? previousIndex : 0);
         }
 
         void SelectAutocompleteOption(int index)
